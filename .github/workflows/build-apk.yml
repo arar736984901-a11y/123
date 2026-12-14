@@ -1,0 +1,43 @@
+name: Unzip and Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip project archive
+        run: |
+          mkdir -p extracted_project
+          unzip -q "erp_accounting_project (2).zip" -d extracted_project
+          ls -la extracted_project/erp_accounting
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.24.0"
+          channel: "stable"
+
+      - name: Install dependencies and build APK
+        working-directory: extracted_project/erp_accounting
+        run: |
+          flutter pub get
+          flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: erp-accounting-apk
+          path: extracted_project/erp_accounting/build/app/outputs/flutter-apk/app-release.apk
