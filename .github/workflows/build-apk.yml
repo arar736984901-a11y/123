@@ -17,7 +17,6 @@ jobs:
           mkdir -p extracted_project
           unzip -q "erp_accounting_project (2).zip" -d extracted_project
           ls -la extracted_project/erp_accounting
-          cat extracted_project/erp_accounting/android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -34,6 +33,9 @@ jobs:
       - name: Install dependencies and build APK
         working-directory: extracted_project/erp_accounting
         run: |
+          sed -i 's|distributionUrl=.*|distributionUrl=https\\://services.gradle.org/distributions/gradle-8.9-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
+          grep "distributionUrl" android/gradle/wrapper/gradle-wrapper.properties
+          flutter clean
           flutter pub get
           flutter build apk --release
 
