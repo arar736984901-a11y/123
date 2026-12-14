@@ -37,7 +37,7 @@ jobs:
           grep "distributionUrl" android/gradle/wrapper/gradle-wrapper.properties
           flutter clean
           flutter pub get
-          flutter build apk --release || (echo "Retrying..." && sleep 5 && flutter build apk --release -v)
+          flutter build apk --release || (echo "=== ERROR SUMMARY ===" && flutter build apk --release 2>&1 | grep -iE "failure:|exception|error:|incompatible|minSdk|compileSdk|namespace|gradle" | head -n 40 && exit 1)
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
