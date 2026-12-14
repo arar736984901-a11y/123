@@ -33,11 +33,11 @@ jobs:
       - name: Install dependencies and build APK
         working-directory: extracted_project/erp_accounting
         run: |
-          sed -i 's|distributionUrl=.*|distributionUrl=https\\://services.gradle.org/distributions/gradle-8.9-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
+          sed -i 's|distributionUrl=.*|distributionUrl=https://services.gradle.org/distributions/gradle-8.9-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
           grep "distributionUrl" android/gradle/wrapper/gradle-wrapper.properties
           flutter clean
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release || (echo "Retrying..." && sleep 5 && flutter build apk --release --stacktrace)
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
