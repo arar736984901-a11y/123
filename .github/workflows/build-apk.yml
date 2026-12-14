@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies and build APK
         working-directory: extracted_project/erp_accounting
         run: |
-          sed -i 's|distributionUrl=.*|distributionUrl=https://services.gradle.org/distributions/gradle-8.9-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
+          sed -i 's|distributionUrl=.*|distributionUrl=https://services.gradle.org/distributions/gradle-9.5.0-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
           grep "distributionUrl" android/gradle/wrapper/gradle-wrapper.properties
           flutter clean
           flutter pub get
